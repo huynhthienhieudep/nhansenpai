@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual Novel</title>
+
+  <link rel="stylesheet" href="css/game.css">
+</head>
+
+<body>
+  <main id="game-screen">
+
+    <!-- Background -->
+    <div id="background-layer"></div>
+
+    <!-- Character sprites -->
+    <div id="character-layer"></div>
+
+    <!-- Top menu buttons -->
+    <nav id="game-toolbar">
+      <button class="tool-button" id="auto-button">AUTO</button>
+      <button class="tool-button" id="log-button">LOG</button>
+      <button class="tool-button" id="menu-button">MENU</button>
+      <button class="tool-button" id="settings-button">SETTINGS</button>
+    </nav>
+
+    <!-- Dialogue -->
+    <section id="dialogue-box">
+      <div id="dialogue-speaker"></div>
+
+      <div id="dialogue-text"></div>
+
+      <div id="choice-container"></div>
+
+      <button id="next-button" aria-label="Next dialogue">
+        ▼
+      </button>
+    </section>
+
+    <!-- Modal -->
+    <div id="modal-overlay" class="hidden">
+      <section id="modal-window">
+        <button id="modal-close">×</button>
+        <h2 id="modal-title"></h2>
+        <div id="modal-content"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

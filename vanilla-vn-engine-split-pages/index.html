@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>「隣の席の人、たまに英語を教えてくれる」</title>
+  <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+  <main id="menu-screen">
+    <div class="menu-character">
+    <img
+        src="assets/characters/senpai.png"
+        alt="Character">
+    </div>
+    <div class="menu-content">
+      <h1 class="menu-title">「隣の席の人、たまに英語を教えてくれる」</h1>
+      <p class="menu-author">Authors: Huycha Studios</p>
+
+      <nav class="menu-buttons" aria-label="Main menu">
+        <a class="menu-button" href="game.html">はじめから / New Game</a>
+      </nav>
+    </div>
+  </main>
+
+  <audio id="bgm" src="assets/audio/alex-morgan-anime-opening-emotional-journey.mp3" loop preload="auto"></audio>
+  <audio id="button-sfx" src="assets/audio/matthewvakaliuk73627-mouse-click-290204.mp3" preload="auto"></audio>
+  <script src="js/menu.js"></script>
+  <!-- BETA NOTICE POPUP -->
+<div id="beta-popup" class="beta-overlay">
+    <div class="beta-box">
+
+        <h2>CẢNH BÁO</h2>
+
+        <p>
+            Đây là tựa game có nhiều yếu tố gây trauma, bạo lực và nội dung nhạy cảm. Vui lòng cân nhắc trước khi tiếp tục trải nghiệm. Sản phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh. Không dùng cho trẻ em dưới 3 tuổi, phụ nữ có thai và đang cho con bú. Đọc kỹ hướng dẫn sử dụng trước khi dùng.
+        </p>
+
+        <p class="beta-thanks">
+            Cảm ơn bạn đã quan tâm và ủng hộ tựa game này.
+        </p>
+
+        <button id="beta-close" type="button">
+            Đã hiểu
+        </button>
+    </div>
+</div>
+
+<style>
+/* BETA OVERLAY */
+.beta-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(45, 31, 40, 0.38);
+    backdrop-filter: blur(5px);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+}
+
+.beta-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* POPUP BOX */
+.beta-box {
+    width: min(420px, 100%);
+    padding: 35px 30px;
+
+    text-align: center;
+    color: #493c45;
+
+    background: rgba(255, 248, 245, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 0px;
+
+    box-shadow: 0 20px 70px rgba(73, 40, 58, 0.2);
+
+    transform: translateY(35px) scale(.85);
+    opacity: 0;
+}
+
+.beta-overlay.show .beta-box {
+    animation: beta-pop .65s cubic-bezier(.16, 1.3, .45, 1) forwards;
+}
+
+.beta-icon {
+    color: #c96d98;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.beta-label {
+    color: #c96d98;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .2em;
+}
+
+.beta-box h2 {
+    margin: 8px 0 14px;
+    color: #754b60;
+    font-size: 30px;
+}
+
+.beta-box p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.beta-box .beta-thanks {
+    margin-top: 14px;
+    color: #c96d98;
+    font-weight: 650;
+}
+
+#beta-close {
+    margin-top: 25px;
+    padding: 11px 35px;
+
+    border: none;
+    border-radius: 0px;
+
+    background: #ee9dbf;
+    color: white;
+
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: background .2s, transform .2s;
+}
+
+#beta-close:hover {
+    background: #c96d98;
+    transform: translateY(-2px);
+}
+
+@keyframes beta-pop {
+    0% {
+        opacity: 0;
+        transform: translateY(35px) scale(.85);
+    }
+    65% {
+        opacity: 1;
+        transform: translateY(-7px) scale(1.03);
+    }
+    85% {
+        transform: translateY(3px) scale(.99);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .beta-overlay,
+    .beta-overlay.show .beta-box {
+        animation: none;
+        transition: none;
+    }
+
+    .beta-overlay.show .beta-box {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+
+<script>
+(() => {
+    const popup = document.getElementById("beta-popup");
+    const closeButton = document.getElementById("beta-close");
+
+    // Hiện thông báo sau khi menu tải xong
+    window.addEventListener("load", () => {
+        setTimeout(() => {
+            popup.classList.add("show");
+        }, 700);
+    });
+
+    // Đóng popup
+    closeButton.addEventListener("click", () => {
+        popup.classList.remove("show");
+    });
+
+    // Nhấn ra ngoài popup để đóng
+    popup.addEventListener("click", (event) => {
+        if (event.target === popup) {
+            popup.classList.remove("show");
+        }
+    });
+
+    // Nhấn Escape để đóng
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            popup.classList.remove("show");
+        }
+    });
+})();
+</script>
+</body>
+</html>

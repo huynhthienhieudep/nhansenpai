@@ -1,0 +1,1 @@
+Thêm các file âm thanh sau để bật tiếng:\n- bgm.mp3: nhạc nền lặp liên tục\n- button-click.mp3: tiếng khi bấm nút\n- confirm.mp3: tiếng xác nhận khi bấm Bắt đầu mới\nTrình duyệt chỉ phát âm thanh sau thao tác đầu tiên của người chơi.\n

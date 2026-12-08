@@ -1,0 +1,1 @@
+Đặt ảnh nền Main Menu tại main-menu.jpg. Ảnh nền trong Game mặc định là scene.jpg.\n

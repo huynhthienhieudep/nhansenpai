@@ -1,0 +1,470 @@
+
+:root {
+  --pink: #ee9dbf;
+  --pink-deep: #c96d98;
+  --cream: #fff8f5;
+  --ink: #493c45;
+
+  --toolbar-bg: rgba(35, 29, 36, 0.55);
+  --dialogue-bg: rgba(255, 248, 245, 0.88);
+
+  --font-main: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+
+  font-family: var(--font-main);
+  color: var(--ink);
+
+  background: #241e24;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--pink-deep);
+  outline-offset: 3px;
+}
+
+#game-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ========================================
+   BACKGROUND
+======================================== */
+
+#background-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  transition: opacity 0.5s ease;
+}
+
+/* ========================================
+   CHARACTERS
+======================================== */
+
+#character-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.character-sprite {
+  position: absolute;
+  bottom: 0;
+
+  height: min(88vh, 900px);
+  max-width: 48vw;
+
+  object-fit: contain;
+  object-position: bottom;
+
+  opacity: 0;
+  transform: translateY(20px);
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.character-sprite.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.character-left {
+  left: 5%;
+}
+
+.character-center {
+  left: 50%;
+  transform: translate(-50%, 20px);
+}
+
+.character-center.visible {
+  transform: translate(-50%, 0);
+}
+
+.character-right {
+  right: 5%;
+}
+
+/* ========================================
+   TOOLBAR
+======================================== */
+
+#game-toolbar {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  z-index: 10;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.tool-button {
+  padding: 10px 15px;
+
+  color: rgba(255, 248, 245, 0.85);
+  background: var(--toolbar-bg);
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.tool-button:hover {
+  color: white;
+  background: rgba(201, 109, 152, 0.85);
+  transform: translateY(-2px);
+}
+
+.tool-button.active {
+  color: white;
+  background: var(--pink-deep);
+}
+
+/* ========================================
+   DIALOGUE BOX
+======================================== */
+
+#dialogue-box {
+  position: absolute;
+  left: 50%;
+  bottom: 3%;
+  transform: translateX(-50%);
+
+  width: min(1100px, 92%);
+  min-height: 175px;
+
+  padding: 24px 30px;
+
+  background: var(--dialogue-bg);
+  border: none;
+  border-radius: 12px;
+
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(14px);
+
+  z-index: 5;
+}
+
+/* Speaker */
+
+#dialogue-speaker {
+  display: inline-block;
+
+  margin-bottom: 12px;
+  padding: 0;
+
+  color: var(--pink-deep);
+  background: transparent;
+
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+/* Dialogue text */
+
+#dialogue-text {
+  min-height: 55px;
+
+  color: var(--ink);
+
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: 0.1px;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   CHOICES
+======================================== */
+
+#choice-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+
+  margin-top: 18px;
+}
+
+.choice-button {
+  width: min(600px, 100%);
+  padding: 13px 18px;
+
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.65);
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.choice-button:hover {
+  color: white;
+  background: var(--pink-deep);
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   NEXT BUTTON
+======================================== */
+
+#next-button {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+
+  width: 32px;
+  height: 32px;
+
+  color: white;
+  background: var(--pink-deep);
+
+  border: none;
+  border-radius: 50%;
+
+  font-size: 12px;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+
+  animation: next-pulse 1.5s infinite;
+}
+
+#next-button:hover {
+  background: var(--pink);
+  transform: translateY(2px);
+}
+
+#next-button:disabled {
+  display: none;
+}
+
+@keyframes next-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.65;
+  }
+}
+
+/* ========================================
+   MODAL
+======================================== */
+
+#modal-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(25, 20, 27, 0.55);
+  backdrop-filter: blur(8px);
+}
+
+#modal-overlay.hidden {
+  display: none;
+}
+
+#modal-window {
+  position: relative;
+
+  width: min(600px, 90%);
+  max-height: 80vh;
+  overflow-y: auto;
+
+  padding: 30px;
+
+  background: var(--cream);
+  border: none;
+  border-radius: 14px;
+
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.18);
+}
+
+#modal-title {
+  margin-top: 0;
+  color: var(--ink);
+
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+#modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+
+  width: 32px;
+  height: 32px;
+
+  color: #887b83;
+  background: transparent;
+
+  font-size: 23px;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+#modal-close:hover {
+  color: var(--pink-deep);
+  transform: rotate(90deg);
+}
+
+/* ========================================
+   LOG
+======================================== */
+
+.log-entry {
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(73, 60, 69, 0.08);
+}
+
+.log-speaker {
+  margin-bottom: 5px;
+
+  color: var(--pink-deep);
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.log-entry div:last-child {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   SETTINGS
+======================================== */
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  margin: 18px 0;
+
+  font-size: 14px;
+}
+
+.setting-row input[type="range"] {
+  accent-color: var(--pink-deep);
+}
+
+.setting-row input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--pink-deep);
+}
+
+/* ========================================
+   SCROLLBAR
+======================================== */
+
+#modal-window::-webkit-scrollbar {
+  width: 5px;
+}
+
+#modal-window::-webkit-scrollbar-thumb {
+  background: rgba(201, 109, 152, 0.45);
+  border-radius: 10px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 650px) {
+  #game-toolbar {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    gap: 4px;
+  }
+
+  .tool-button {
+    padding: 9px 10px;
+    font-size: 10px;
+  }
+
+  .character-sprite {
+    height: 68vh;
+    max-width: 65vw;
+  }
+
+  #dialogue-box {
+    bottom: 2%;
+    padding: 18px;
+    border-radius: 10px;
+  }
+
+  #dialogue-text {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  #dialogue-speaker {
+    font-size: 14px;
+  }
+}
